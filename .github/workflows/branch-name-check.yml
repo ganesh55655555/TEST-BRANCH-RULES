@@ -1,0 +1,22 @@
+name: Branch Name Validation
+
+on:
+  create:
+  push:
+
+jobs:
+  validate-branch:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Validate branch name
+        run: |
+          BRANCH_NAME="${GITHUB_REF#refs/heads/}"
+
+          if [[ ! "$BRANCH_NAME" =~ ^feature/[a-z0-9-]+/[A-Za-z0-9-]+$ ]]; then
+            echo "Invalid branch name: $BRANCH_NAME"
+            echo "Expected: feature/{ticket-desc}/{ticket-id}"
+            exit 1
+          fi
+
+          echo "Valid branch name: $BRANCH_NAME"
