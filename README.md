@@ -1,1 +1,1 @@
-# TEST-BRANCH-RULESTesting pull request workflow DEV-103
+﻿# Test branch rules
